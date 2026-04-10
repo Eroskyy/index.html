@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValkyStore</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #a855f7;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: 0.7;
+    margin-top: -10px;
+}
+
+/* BOXES */
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    color: #a855f7;
+    margin-top: 25px;
+}
+
+.line {
+    margin: 8px 0;
+    color: #22c55e;
+}
+
+/* BUTTONS */
+.lang-switch {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lang-switch button {
+    margin: 5px;
+    padding: 8px 12px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.lang-switch button:hover {
+    background: #a855f7;
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    background: #a855f7;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* HIDE LANG */
+.lang { display: none; }
+.active { display: block; }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<h1>ValkyStore</h1>
+<p class="subtitle">Términos y Condiciones</p>
+
+<div class="lang-switch">
+<button onclick="setLang('es')">ES</button>
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('pt')">PT</button>
+<button onclick="setLang('ru')">RU</button>
+</div>
+
+<!-- SPANISH -->
+<div id="es" class="lang active">
+
+<div class="box">
+<p>Al comprar y usar nuestros productos, aceptas los siguientes términos:</p>
+</div>
+
+<h2>General</h2>
+<div class="box">
+<p class="line">✔ Todas las ventas son finales</p>
+<p class="line">✔ No hay reembolsos</p>
+<p class="line">✔ Debes leer antes de comprar</p>
+</div>
+
+<h2>Uso</h2>
+<div class="box">
+<p class="line">✔ Uso bajo tu riesgo</p>
+<p class="line">✔ No responsables por bans</p>
+</div>
+
+<h2>Licencia</h2>
+<div class="box">
+<p class="line">✔ Personal e intransferible</p>
+<p class="line">✔ No revender</p>
+</div>
+
+<h2>Soporte</h2>
+<div class="box">
+<p class="line">✔ Solo oficial</p>
+<p class="line">✔ Sin vouch = sin soporte</p>
+</div>
+
+</div>
+
+<!-- ENGLISH -->
+<div id="en" class="lang">
+
+<div class="box">
+<p>By using our products you agree to the following:</p>
+</div>
+
+<h2>General</h2>
+<div class="box">
+<p class="line">✔ All sales are final</p>
+<p class="line">✔ No refunds</p>
+</div>
+
+<h2>Usage</h2>
+<div class="box">
+<p class="line">✔ Use at your own risk</p>
+<p class="line">✔ Not responsible for bans</p>
+</div>
+
+<h2>Support</h2>
+<div class="box">
+<p class="line">✔ Official only</p>
+<p class="line">✔ No vouch = no support</p>
+</div>
+
+</div>
+
+<!-- PORTUGUESE -->
+<div id="pt" class="lang">
+<div class="box">
+<p>Todas as vendas são finais. Sem reembolso.</p>
+</div>
+</div>
+
+<!-- RUSSIAN -->
+<div id="ru" class="lang">
+<div class="box">
+<p>Все продажи окончательны. Возвратов нет.</p>
+</div>
+</div>
+
+<a class="btn" href="https://discord.com">Abrir Ticket</a>
+
+</div>
+
+<script>
+// LANGUAGE SWITCH
+function setLang(lang) {
+    document.querySelectorAll('.lang').forEach(el => el.classList.remove('active'));
+    document.getElementById(lang).classList.add('active');
+}
+
+// STARS
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        speed: Math.random() * 2
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(s => {
+        ctx.fillRect(s.x, s.y, 2, 2);
+        s.y += s.speed;
+
+        if (s.y > canvas.height) {
+            s.y = 0;
+            s.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
